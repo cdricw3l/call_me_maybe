@@ -3,7 +3,7 @@
 class State:
 
     state : int
-    candidat: dict[int | None, str]
+    candidat: dict[int, str]
     def __init__(self, fcts: list[str], vocab: dict[str, int]):
         self.candidat = {}
         self.state = 0
@@ -19,4 +19,4 @@ class State:
         
     def __str__(self):
         data = {x: self.candidat.get(x) for x in self.candidat if x > 0}
-        return f"{data}"
+        return f"State: {self.state}\n{data}"

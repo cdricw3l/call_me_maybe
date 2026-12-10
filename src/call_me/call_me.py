@@ -52,8 +52,7 @@ def main():
         model: Small_LLM_Model = Small_LLM_Model()
         paths: PATH = PATH(flags, model)
         decoder : Decoder = Decoder(paths, model)
-        state: State = State(["fn_add_numbers", "fn_greet", "add_token"], decoder.vocab)
-
+        state: State = State(["fn_greet, fn_reverse_string, fn_add_numbers"], decoder.vocab)
         print(state)
 
     except (Bad_argument, WRONG_PATH) as e:

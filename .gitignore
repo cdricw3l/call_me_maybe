@@ -10,3 +10,4 @@ data/data_no_readable
 .venv
 
 TP_Regex/
+.gitignore
