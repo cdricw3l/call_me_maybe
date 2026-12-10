@@ -1,7 +1,8 @@
 import os
-import cli
+import call_me.cli as cli
 from pathlib import Path
 from enum import Enum
+from call_me.llm_sdk.llm_sdk import Small_LLM_Model
 
 class WRONG_PATH(Exception):
     """ exception raised when input/output path doesn't existe """ 
@@ -35,7 +36,10 @@ class PATH:
     definition_path: str
     input_path: str
     output_path: str
-    def __init__(self, cli: cli.Cli):
+    tokenizer_path: str
+    vocabulary_path: str
+
+    def __init__(self, cli: cli.Cli, model: Small_LLM_Model):
         if check_path(cli.functions_definition, File.DEFINITION) is False:
             raise WRONG_PATH(f"function definition {cli.functions_definition} invalide path")
         if check_path(cli.input_path, File.INPUT) is False:
@@ -49,6 +53,8 @@ class PATH:
         self.definition_path = cli.functions_definition
         self.input_path = cli.input_path
         self.output_path = cli.output_path
+        self.tokenizer_path = model.get_path_to_tokenizer_file()
+        self.vocabulary_path = model.get_path_to_vocab_file()
 
     def __str__(self):
         return(f"definition_path: {self.definition_path:>10}\ninput_path: {self.input_path:>10}\noutput_path:{self.output_path:>10}")

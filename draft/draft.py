@@ -2,7 +2,7 @@ from pathlib import Path
 import os
 from pydantic import BaseModel, Field
 from typing import Literal, Callable
-import cli
+import call_me.cli as cli
 import json
 import llm_sdk
 import torch
@@ -10,7 +10,8 @@ import math
 import numpy as np
 from functools import wraps, lru_cache
 import time
-import interface
+import call_me.interface as interface
+from call_me.call_me import Small_LLM_Model
 
 E =  2,71828
 
@@ -79,7 +80,7 @@ def generation(model: llm_sdk.Small_LLM_Model, prompt: str, nb_token: int):
 # class Promt(BaseModel):
 
 
-if __name__ == "__main__":
+def test():
 
     tool = {
         "name": "fn_add_numbers",
@@ -119,4 +120,40 @@ if __name__ == "__main__":
     interface.Prompt.model_validate(calling)
     interface.Calling.model_validate(calling)
 
-    
+
+class Node:
+    char: str
+    next: Node | None
+    def __init__(self, c: str):
+        self.char = c
+        self.next = Node
+
+class State:
+
+    state : int
+    candidat: dict[int, str]
+    def __init__(self, fcts: list[str]):
+        self.candidat = {}
+        self.state = 0
+        for fct in fcts:
+            for i in range(1,len(fct)):
+                if fct[:i] not in self.candidat:
+                    self.candidat.update({i: fct[:i]})
+        print(self.candidat)
+
+def run_list(node:Node):
+    while node is not None:
+        print(node.char)
+        node = node.next
+
+
+if __name__ == "__main__":
+    model : Small_LLM_Model = Small_LLM_Model()
+    try:
+        with open(model.get_path_to_vocab_file, 'r') as f:
+            vocab = json.load(f)
+    except Exception as e:
+        print(f"Error {e}")
+        exit(1)
+
+    f_state: State = State(["fn_add_numbers", "fn_greet"])

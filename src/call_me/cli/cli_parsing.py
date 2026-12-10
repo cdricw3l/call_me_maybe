@@ -6,8 +6,8 @@ OUTPUT_DEFAULT_PATH = "data/output/"
 
 class Bad_argument(Exception):
     """Exception raised for wrong programme arguments."""
-    def __init__(self) -> None:
-        super().__init__("Invalide programme arguments.")
+    def __init__(self, msg) -> None:
+        super().__init__(f"Invalide programme arguments. {msg}")
         # enrichire potentiellement le message avec un format d'argument valide
 
 
@@ -45,7 +45,7 @@ def get_arguments_obj(argv: list[str]) -> dict[str, str]:
                         argv[4]: argv[5]
                     }
         case _:
-            raise Bad_argument
+            raise Bad_argument("dwd")
     return args
 
 
@@ -57,6 +57,6 @@ def check_argument_validity(argv: list[str]) -> Cli:
     try:
         args: dict[str, str] = get_arguments_obj(argv)
         cli: Cli = Cli.model_validate(args)
-    except ValidationError:
-        raise Bad_argument
+    except ValidationError as e:
+        raise Bad_argument(e)
     return cli

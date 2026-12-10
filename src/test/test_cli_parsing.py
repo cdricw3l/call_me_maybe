@@ -1,4 +1,4 @@
-import cli
+import call_me.cli as cli
 import pytest
 
 def test_cli_parsing():

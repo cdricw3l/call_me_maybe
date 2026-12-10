@@ -1,4 +1,4 @@
-import cli
+import call_me.cli as cli
 from pydantic import BaseModel, Field
 from typing import Any
 

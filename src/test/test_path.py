@@ -1,4 +1,4 @@
-import cli
+import call_me.cli as cli
 import pytest
 import os
 import time

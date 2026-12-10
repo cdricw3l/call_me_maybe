@@ -38,7 +38,6 @@ def power_validator(min_power: int) -> Callable:
 def retry_spell(max_attempts: int) -> Callable:
     def retry(func):
         func.retry = 0
-
         @wraps(func)
         def wrapper(*args, **kwargs):
             try:
